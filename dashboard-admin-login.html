@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — Dashboard Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#2563eb;--bg:#0b0b0d;--card:#151519;--line:#2a2a31;--mut:#a1a1aa;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f4f4f5;font:15px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px}
+header{background:radial-gradient(ellipse at 85% 0,color-mix(in srgb,var(--r) 45%,transparent),transparent 65%);border-bottom:1px solid var(--line)}
+header a,footer a{color:#fff;text-decoration:none;opacity:.8}header p{max-width:62ch;color:#d4d4d8}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.15}h1{font-size:clamp(34px,7vw,60px);margin:28px 0 8px;text-transform:uppercase}h3{margin:22px 0 12px;font-size:21px}
+ul.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.tags li{border:1px solid var(--r);border-radius:99px;padding:2px 12px;font-size:12px}
+small{color:var(--mut)}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:10px 0;margin-bottom:14px;border-bottom:1px solid var(--line)}nav button{white-space:nowrap}
+button,input{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:#101014;color:inherit;margin:3px 0;max-width:100%}
+button{background:var(--r);border-color:transparent;color:#fff;font-weight:600;cursor:pointer;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button.off{background:var(--card);border-color:var(--line);color:var(--mut)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}.g .c{margin:0}.g .c h2{font-size:36px;margin:6px 0 0}
+.x{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th a{color:var(--mut);text-decoration:none}tr:hover td{background:#ffffff08}
+pre{white-space:pre-wrap;background:#000;border:1px solid var(--line);padding:14px;border-radius:8px}
+ol{counter-reset:n;list-style:none;padding:0}ol li{counter-increment:n;border-left:2px solid var(--r);padding:6px 0 14px 16px}ol li::before{content:counter(n)". ";color:var(--mut)}
+.bar{display:flex;gap:10px;align-items:flex-end;height:160px}.bar i{flex:1;background:var(--r);border-radius:6px 6px 0 0}
+.p{height:10px;background:var(--r);border-radius:99px;margin-bottom:10px}
+.old{background:#ddd;color:#333;font-family:serif;border-radius:0}label{display:block;padding:8px 0}[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+summary{cursor:pointer;font-weight:600}
+:root{--hi:var(--r)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}figure{margin:0}figure svg{width:100%;height:auto;display:block}
+section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+nav button{background:var(--card);border-color:var(--line)}nav button:hover{border-color:var(--r)}
+
+:root[data-m=light]{--bg:#fafafa;--card:#fff;--line:#e1e1e6;--mut:#55555f;color-scheme:light}
+[data-m=light] body,[data-m=light] header p{color:#17171b}[data-m=light] header a,[data-m=light] footer a{color:#17171b}
+[data-m=light] input{background:#fff}[data-m=light] pre{background:#f1f1f4}[data-m=light] tr:hover td{background:#0000000a}
+#tm{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;padding:8px}
+#tm button{width:30px;height:30px;padding:0;margin:0;border-radius:50%}#tm .w[aria-pressed=true]{outline:2px solid var(--mut);outline-offset:2px}#tm .w{display:none}#tm.o .w{display:block}
+.wrap{padding-right:52px}
+[data-m=light] nav button{color:#17171b;background:color-mix(in srgb,var(--r) 12%,#fff);border-color:var(--r)}[data-m=light] nav button:hover,[data-m=light] nav button:focus-visible{background:var(--r);color:#fff}[data-m=light] :focus-visible{outline-color:#17171b}
+[data-m=light]{--line:color-mix(in srgb,var(--r) 28%,#d4d4d8)!important}[data-m=light] body{background:color-mix(in srgb,var(--r) 7%,#f4f4f6)}
+[data-m=light] .c{background:#fff;border-color:var(--line);box-shadow:0 4px 14px color-mix(in srgb,var(--r) 14%,transparent)}[data-m=light] .g .c,[data-m=light] div.c:has(>h3),[data-m=light] details.c{border-top:3px solid var(--r)}
+[data-m=light] th{background:color-mix(in srgb,var(--r) 12%,#fff)}[data-m=light] input{border-color:color-mix(in srgb,var(--r) 40%,#d4d4d8)}[data-m=light] nav{background:color-mix(in srgb,var(--r) 7%,#f4f4f6)}[data-m=light] h3{color:color-mix(in srgb,var(--r) 75%,#000)}
+</style>
+<style>main{max-width:480px;margin:8vh auto}input,form button{width:100%}</style>
+</head>
+<body>
+<main class="wrap"><p><a href="dashboard-admin.html" style="color:inherit">← Kembali ke demo</a></p><h3>Dashboard Admin</h3><section id="box"></section></main>
+<script>
+const P={"u": "staf", "a": [["Kelola pengguna", "128 akun"], ["Peran dan akses", "Admin, staf"], ["Log aktivitas", "Login terakhir 08.00"]], "b": [["Tugas saya", "3 pesanan menunggu"], ["Laporan harian", "Siap diisi"]]},$=q=>document.querySelector(q),box=$('#box');
+const form=()=>{box.innerHTML='<div class="c"><h3>Login demo</h3><p><small>Akun contoh: <b>admin / demo123</b> atau <b>'+P.u+' / demo123</b>. Simulasi tampilan saja, bukan sistem keamanan asli. Jangan isi kata sandi asli.</small></p><form id="f"><input id="u" placeholder="Nama pengguna" aria-label="Nama pengguna" autocomplete="off"><input id="p" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="off"><button>Masuk</button><p id="e" role="alert"></p></form></div>';
+$('#f').onsubmit=e=>{e.preventDefault();const u=$('#u').value.trim().toLowerCase();if((u==='admin'||u===P.u)&&$('#p').value==='demo123')panel(u);else $('#e').textContent='Nama pengguna atau kata sandi salah.'}};
+const panel=u=>{box.innerHTML='<h3>Halo, '+u+'</h3>'+(u==='admin'?P.a:P.b).map(x=>'<div class="c"><b>'+x[0]+'</b><p>'+x[1]+'</p></div>').join('')+'<button type="button" id="x">Keluar</button>';$('#x').onclick=form};
+form();
+</script>
+<script>
+(()=>{const R=document.documentElement,K='tema-demo',C={Merah:'#e3202f',Biru:'#2563eb',Hijau:'#0f8a66',Ungu:'#7c3aed',Oranye:'#c2540a'};
+let t={m:'dark',c:''};try{Object.assign(t,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const d=document.createElement('div');d.id='tm';d.innerHTML='<button type="button" id="tm-m"></button><button type="button" id="tm-c" aria-label="Ganti warna" aria-expanded="false">🎨</button>'+Object.entries(C).map(([n,v])=>'<button type="button" class="w" data-c="'+v+'" aria-label="Warna '+n+'" style="background:'+v+'"></button>').join('');document.body.append(d);
+const set=()=>{R.dataset.m=t.m;if(t.c)R.style.setProperty('--r',t.c);const b=d.querySelector('#tm-m');b.textContent=t.m==='light'?'🌙':'☀️';b.setAttribute('aria-label',t.m==='light'?'Mode gelap':'Mode terang');d.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===t.c));try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}};
+d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tm-m')t.m=t.m==='light'?'dark':'light';else if(b.id==='tm-c'){b.setAttribute('aria-expanded',d.classList.toggle('o'));return}else t.c=b.dataset.c;set()};set()})();
+</script>
+</body>
+</html>

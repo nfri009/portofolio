@@ -44,6 +44,10 @@ nav button{background:var(--card);border-color:var(--line)}nav button:hover{bord
 [data-m=light]{--line:color-mix(in srgb,var(--r) 28%,#d4d4d8)!important}[data-m=light] body{background:color-mix(in srgb,var(--r) 7%,#f4f4f6)}
 [data-m=light] .c{background:#fff;border-color:var(--line);box-shadow:0 4px 14px color-mix(in srgb,var(--r) 14%,transparent)}[data-m=light] .g .c,[data-m=light] div.c:has(>h3),[data-m=light] details.c{border-top:3px solid var(--r)}
 [data-m=light] th{background:color-mix(in srgb,var(--r) 12%,#fff)}[data-m=light] input{border-color:color-mix(in srgb,var(--r) 40%,#d4d4d8)}[data-m=light] nav{background:color-mix(in srgb,var(--r) 7%,#f4f4f6)}[data-m=light] h3{color:color-mix(in srgb,var(--r) 75%,#000)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:14px;margin-bottom:14px}.shop article{display:flex;flex-direction:column;gap:4px;margin:0;padding:12px}button.img{padding:0;background:none;border:0;border-radius:8px;overflow:hidden}.shop svg,.shop img,dialog svg,dialog img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;max-width:100%}button:disabled{opacity:.4;cursor:not-allowed}
+dialog{width:min(380px,92vw);background:var(--card);color:inherit;border:1px solid var(--r);border-radius:12px}dialog::backdrop{background:#000a}
+@media(min-width:860px){body{padding-left:190px}main.wrap>nav,[data-m=light] main.wrap>nav{position:fixed;left:0;top:0;bottom:0;width:190px;flex-direction:column;flex-wrap:nowrap;justify-content:safe center;margin:0;padding:12px;overflow-y:auto;overflow-x:hidden;border:0;border-right:1px solid var(--line);z-index:4}main.wrap>nav button{flex:none;width:100%;white-space:normal;text-align:left}section{scroll-margin-top:12px}}
 </style>
 </head>
 <body>
@@ -91,11 +95,7 @@ data.addEventListener('click',()=>stats());
 nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();stats()})();
 </script>
 <script>
-(()=>{const P={"u": "pelanggan", "a": [["Pesanan masuk", "12 pesanan, 3 menunggu"], ["Kelola produk", "6 produk aktif"], ["Penjualan", "Rp1.250.000 (contoh)"]], "b": [["Pesanan saya", "P-101 sedang dikirim"], ["Alamat", "Alamat contoh"], ["Favorit", "Madu Hutan"]]},nav=$('nav'),box=document.createElement('section');box.id='login';nav.after(box);
-const link=(t,id)=>nav.insertAdjacentHTML('afterbegin','<button type="button" onclick="document.getElementById(\''+id+'\').scrollIntoView()">'+t+'</button>');link('Login demo','login');
-const form=()=>{box.innerHTML='<h3>Login demo</h3><div class="c"><p><small>Akun contoh: <b>admin / demo123</b> atau <b>'+P.u+' / demo123</b>. Simulasi tampilan saja, bukan sistem keamanan asli. Jangan isi kata sandi asli.</small></p><form id="lg-f"><input id="lg-u" placeholder="Nama pengguna" autocomplete="off"> <input id="lg-p" type="password" placeholder="Kata sandi" autocomplete="off"> <button>Masuk</button> <span id="lg-e" role="alert"></span></form></div>';
-$('#lg-f').onsubmit=e=>{e.preventDefault();const u=$('#lg-u').value.trim().toLowerCase();if((u==='admin'||u===P.u)&&$('#lg-p').value==='demo123')panel(u);else $('#lg-e').textContent='Nama pengguna atau kata sandi salah.'}};
-const panel=u=>{const menu=u==='admin'?P.a:P.b;box.innerHTML='<h3>Halo, '+u+'</h3><div class="g">'+menu.map(x=>C('<b>'+x[0]+'</b><p>'+x[1]+'</p>')).join('')+'</div><button type="button" id="lg-x">Keluar</button>';$('#lg-x').onclick=form};form()})();
+document.querySelector('nav').insertAdjacentHTML('afterbegin','<button type="button" onclick="location.href=\'toko-online-login.html\'">Halaman login</button>');
 </script>
 <script>
 (()=>{const R=document.documentElement,K='tema-demo',C={Merah:'#e3202f',Biru:'#2563eb',Hijau:'#0f8a66',Ungu:'#7c3aed',Oranye:'#c2540a'};
@@ -105,4 +105,30 @@ const set=()=>{R.dataset.m=t.m;if(t.c)R.style.setProperty('--r',t.c);const b=d.q
 d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tm-m')t.m=t.m==='light'?'dark':'light';else if(b.id==='tm-c'){b.setAttribute('aria-expanded',d.classList.toggle('o'));return}else t.c=b.dataset.c;set()};set()})();
 </script>
 
+<script>
+(()=>{const m=$('#m');
+// Ganti foto: isi kolom terakhir dengan nama file, contoh 'kopi.jpg' (taruh satu folder)
+const P=[['Kopi Robusta 250g','Minuman',35000,24,'bag','#6f4e37','Biji robusta sangrai medium.',''],['Madu Hutan 350ml','Minuman',75000,12,'jar','#d99a1e','Madu hutan dalam botol kaca.',''],['Keripik Pisang','Camilan',18000,40,'bag','#e3b320','Renyah, rasa manis gurih.',''],['Kue Kering Kenari','Camilan',45000,30,'box','#b7794a','Isi satu toples.',''],['Sambal Roa','Bumbu',30000,18,'jar','#c0271c','Pedas dengan ikan roa.',''],['Bawang Goreng','Bumbu',28000,0,'jar','#a8641f','Bawang goreng kering.',''],['Abon Ikan','Lauk',40000,9,'bag','#8a5a2b','Abon ikan siap santap.',''],['Ikan Asin Kemasan','Lauk',32000,15,'box','#5b7f95','Kemasan 250 gram.','']];
+const art=p=>p[7]?'<img src="'+E(p[7])+'" alt="'+E(p[0])+'">':'<svg viewBox="0 0 200 150" role="img" aria-label="Ilustrasi '+E(p[0])+'"><rect width="200" height="150" fill="'+p[5]+'" opacity=".18"/><ellipse cx="100" cy="136" rx="52" ry="6" opacity=".18"/>'+({bag:'<path d="M62 30h76l10 104H52z" fill="'+p[5]+'"/><rect x="62" y="22" width="76" height="12" fill="'+p[5]+'"/>',jar:'<rect x="72" y="18" width="56" height="20" rx="4" fill="#444"/><rect x="60" y="36" width="80" height="98" rx="18" fill="'+p[5]+'"/>',box:'<rect x="48" y="46" width="104" height="88" rx="8" fill="'+p[5]+'"/><rect x="42" y="34" width="116" height="20" rx="5" fill="'+p[5]+'"/>'}[p[4]])+'<rect x="72" y="70" width="56" height="34" rx="5" fill="#fff"/><text x="100" y="91" font-size="11" text-anchor="middle" fill="#222">'+E(p[0].split(' ')[0])+'</text></svg>';
+const cart={},fav=new Set();let cat='Semua',q='',sort='',max=80000,onlyFav=false,disc=0,kirim=0;
+m.innerHTML='<div class="c"><input id="sq" placeholder="Cari produk" aria-label="Cari produk"> <select id="ss" aria-label="Urutkan"><option value="">Urutan awal</option><option value="a">Harga termurah</option><option value="z">Harga termahal</option><option value="n">Nama A–Z</option></select><label>Harga maksimal: <b id="sv"></b> <input id="sm" type="range" min="15000" max="80000" step="5000" value="80000"></label><div id="sc"></div></div><div id="sg" class="shop"></div><div class="c" id="sk"></div><dialog id="sd"></dialog>';
+const grid=()=>{$('#sv').textContent=rp(max);$('#sc').innerHTML=['Semua',...new Set(P.map(p=>p[1]))].map(c=>'<button class="'+(c===cat?'':'off')+'" data-c="'+c+'">'+c+'</button>').join(' ')+' <button class="'+(onlyFav?'':'off')+'" data-of="1">♥ Favorit ('+fav.size+')</button>';
+let v=P.map((p,i)=>[p,i]).filter(([p,i])=>(cat==='Semua'||p[1]===cat)&&p[0].toLowerCase().includes(q)&&p[2]<=max&&(!onlyFav||fav.has(i)));
+if(sort)v.sort(([a],[b])=>sort==='n'?a[0].localeCompare(b[0]):sort==='a'?a[2]-b[2]:b[2]-a[2]);
+$('#sg').innerHTML=v.map(([p,i])=>'<article class="c"><button class="img" data-v="'+i+'" aria-label="Lihat '+E(p[0])+'">'+art(p)+'</button><small>'+p[1]+'</small><b>'+E(p[0])+'</b><span>'+rp(p[2])+'</span><small>'+(p[3]?'Stok '+p[3]:'Stok habis')+'</small><div><button data-a="'+i+'"'+(p[3]?'':' disabled')+'>+ Keranjang</button> <button class="off" data-f="'+i+'" aria-label="Favorit" aria-pressed="'+fav.has(i)+'">'+(fav.has(i)?'♥':'♡')+'</button></div></article>').join('')||'<p>Produk tidak ditemukan.</p>'};
+const keranjang=()=>{const l=Object.entries(cart),sub=l.reduce((a,[i,n])=>a+P[i][2]*n,0),d=Math.round(sub*disc),ong=l.length?kirim:0;
+$('#sk').innerHTML='<h3>Keranjang ('+l.reduce((a,[,n])=>a+n,0)+')</h3>'+(l.length?tb(['Produk','Jumlah','Subtotal'],l.map(([i,n])=>[E(P[i][0]),'<button data-m="'+i+'">−</button> '+n+' <button data-a="'+i+'">+</button>',rp(P[i][2]*n)]))+'<input id="kp" placeholder="Kupon: HEMAT10"> <button data-kp="1">Pakai</button> <select id="ko" aria-label="Pengiriman">'+[[0,'Ambil di toko'],[10000,'Kurir lokal'],[25000,'Ekspedisi']].map(o=>'<option value="'+o[0]+'"'+(o[0]===kirim?' selected':'')+'>'+o[1]+' - '+rp(o[0])+'</option>').join('')+'</select><p>Subtotal '+rp(sub)+'<br>Diskon '+rp(d)+'<br>Ongkir '+rp(ong)+'<br><b>Total '+rp(sub-d+ong)+'</b></p><input id="kn" placeholder="Nama penerima (contoh)"> <input id="ka" placeholder="Alamat (contoh)"> <select id="kb" aria-label="Pembayaran"><option>Bayar di tempat</option><option>Transfer (simulasi)</option><option>QRIS (simulasi)</option></select> <button data-co="1">Checkout</button> <span id="ke" role="alert"></span>':'<p>Keranjang masih kosong.</p>')};
+m.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.c)cat=d.c;else if(d.of)onlyFav=!onlyFav;else if(d.f){const i=+d.f;fav.has(i)?fav.delete(i):fav.add(i)}
+else if(d.a){if((cart[d.a]||0)<P[d.a][3])cart[d.a]=(cart[d.a]||0)+1;if($('#sd').open)$('#sd').close()}
+else if(d.m){if(!--cart[d.m])delete cart[d.m]}
+else if(d.v){const p=P[d.v];$('#sd').innerHTML=art(p)+'<h3>'+E(p[0])+'</h3><p>'+p[6]+'</p><p><b>'+rp(p[2])+'</b> · Stok '+p[3]+'</p>'+(p[3]?'<button data-a="'+d.v+'">+ Keranjang</button> ':'')+'<button class="off" data-tutup="1">Tutup</button>';$('#sd').showModal();return}
+else if(d.tutup){$('#sd').close();return}
+else if(d.kp){disc=$('#kp').value.trim().toUpperCase()==='HEMAT10'?.1:0;keranjang();if(!disc)$('#ke').textContent='Kupon tidak dikenal.';return}
+else if(d.co){if(!$('#kn').value.trim()||!$('#ka').value.trim()){$('#ke').textContent='Isi nama dan alamat contoh.';return}const no='INV-'+Date.now().toString().slice(-6),nm=$('#kn').value,by=$('#kb').value;for(const k in cart){P[k][3]-=cart[k];delete cart[k]}disc=0;grid();$('#sk').innerHTML='<h3>Pesanan '+no+' dibuat (simulasi)</h3><p>Penerima: '+E(nm)+' · '+by+'</p><ol><li>Pesanan diterima</li><li>Menunggu diproses</li></ol>';return}
+grid();keranjang()};
+m.oninput=e=>{if(e.target.id==='sq')q=e.target.value.toLowerCase();else if(e.target.id==='sm')max=+e.target.value;else return;grid()};
+m.onchange=e=>{if(e.target.id==='ss'){sort=e.target.value;grid()}else if(e.target.id==='ko'){kirim=+e.target.value;keranjang()}};
+grid();keranjang()})();
+</script>
 </body></html>
