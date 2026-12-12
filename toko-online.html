@@ -27,16 +27,21 @@ ol{counter-reset:n;list-style:none;padding:0}ol li{counter-increment:n;border-le
 .old{background:#ddd;color:#333;font-family:serif;border-radius:0}label{display:block;padding:8px 0}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+summary{cursor:pointer;font-weight:600}
+:root{--hi:var(--r)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}figure{margin:0}figure svg{width:100%;height:auto;display:block}
+section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap hero"><div>
 <a href="index.html#karya">← Portofolio</a>
 <h1 id="t">Toko Online</h1>
 <p>Toko online dengan katalog produk, keranjang, dan checkout yang ringan dan nyaman dibuka dari HP. Dilengkapi validasi input dan proteksi dasar terhadap serangan umum.</p>
 <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML/CSS</li></ul>
 <small>Demo dengan data contoh. Tidak ada data yang dikirim atau disimpan.</small>
-</div></header>
+</div><figure><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect x="30" y="22" width="260" height="156" rx="8" fill="#0d0d10" opacity=".85"/><rect x="30" y="22" width="260" height="20" rx="8" fill="#1c1c22"/><circle cx="44" cy="32" r="3" style="fill:var(--hi)"/><circle cx="55" cy="32" r="3" fill="#555"/><circle cx="66" cy="32" r="3" fill="#555"/><g fill="#1c1c22"><rect x="44" y="54" width="72" height="62" rx="5"/><rect x="124" y="54" width="72" height="62" rx="5"/><rect x="204" y="54" width="72" height="62" rx="5"/></g><g style="fill:var(--hi)" opacity=".85"><rect x="54" y="62" width="52" height="30" rx="3"/><rect x="134" y="62" width="52" height="30" rx="3" opacity=".6"/><rect x="214" y="62" width="52" height="30" rx="3" opacity=".8"/></g><g fill="#fff" opacity=".7"><rect x="54" y="98" width="40" height="5" rx="2"/><rect x="134" y="98" width="34" height="5" rx="2"/><rect x="214" y="98" width="44" height="5" rx="2"/></g><rect x="44" y="130" width="232" height="34" rx="5" fill="#1c1c22"/><rect x="190" y="138" width="78" height="18" rx="4" style="fill:var(--hi)"/><rect x="54" y="142" width="80" height="6" rx="3" fill="#fff" opacity=".5"/><rect x="54" y="152" width="50" height="5" rx="2" fill="#fff" opacity=".3"/></svg></figure></div></header>
 <main class="wrap"><div id="m"></div></main>
 <footer><div class="wrap">Moh. Nofriansyah · Web Dev · <a href="index.html#kontak">Hubungi saya</a></div></footer>
 <script>
@@ -58,8 +63,18 @@ $('#dt').innerHTML=tb([...X.h.map((h,i)=>'<a href="#" data-s="'+i+'">'+h+' ↕</
 const stats=()=>{const n={};rows.forEach(r=>n[r[1]]=(n[r[1]]||0)+1);const mx=Math.max(1,...Object.values(n));stat.innerHTML='<h3>Statistik: '+X.h[1]+'</h3>'+C('Total data: <b>'+rows.length+'</b>'+Object.entries(n).map(([k,v])=>'<div>'+E(k)+' ('+v+')<div class="p" style="width:'+v/mx*100+'%"></div></div>').join(''))};
 data.oninput=e=>{if(e.target.id==='dq'){q=e.target.value.toLowerCase();draw()}};
 data.onclick=e=>{const t=e.target,d=t.dataset;if(d.s){e.preventDefault();dir=s==d.s?-dir:1;s=+d.s;draw()}else if(d.x){rows.splice(d.x,1);draw()}else if(t.id==='da'){const f=[...data.querySelectorAll('.di')];if(!f[0].value.trim())return f[0].focus();rows.push(f.map(x=>x.value.trim()||'-'));f.forEach(x=>x.value='');draw()}else if(t.id==='dc'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[X.h,...rows].map(r=>r.map(c=>'"'+c.replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='data-contoh.csv';a.click()}};
-const V=[['Demo utama',m],[X.n,data],['Statistik',stat],['Semua fitur',feat],['Alur kerja',flow]];
+const Y={"p": "Usaha kecil sulit menjangkau pelanggan dan mencatat pesanan.", "s": "Toko web ringan dengan katalog, keranjang, dan checkout.", "m": [["Katalog", "Daftar produk,Kategori,Pencarian"], ["Keranjang", "Jumlah barang,Total otomatis,Hapus item"], ["Pesanan", "Status pesanan,Riwayat,Konfirmasi"], ["Admin", "Kelola produk,Stok,Laporan penjualan"]], "c": "$q = $db->prepare('SELECT * FROM produk WHERE kategori = ?');\n$q->execute([$kategori]);", "q": [["Bisa dibuka di HP", " Ya, tata letaknya menyesuaikan layar."], ["Pembayaran asli aktif", " Belum, checkout di demo hanya simulasi."], ["Bisa tambah produk", " Bisa dicoba di tab data."]]};
+const acc=(t,b)=>'<details open class="c"><summary>'+t+'</summary>'+b+'</details>';
+const over=add('section','<div class="g">'+C('<h3>Masalah</h3>'+Y.p)+C('<h3>Solusi</h3>'+Y.s)+'</div><div class="g">'+[[Y.m.length,'modul utama'],[Y.m.length*3,'fungsi dirancang'],[X.r.length,'data contoh']].map(a=>C('<h2>'+a[0]+'</h2>'+a[1])).join('')+'</div>');
+const mod=add('section','<h3>Modul dan fungsi (rancangan)</h3>'+Y.m.map(a=>acc(a[0],'<ul>'+a[1].split(',').map(x=>'<li>'+x+'</li>').join('')+'</ul>')).join(''));
+const tek=add('section','<h3>Contoh potongan kode</h3><pre>'+E(Y.c)+'</pre>');
+const faq=add('section','<h3>Pertanyaan umum</h3>'+Y.q.map(a=>acc(a[0]+'?',a[1])).join(''));
+const V=[['Ringkasan',over],['Demo utama',m],['Modul',mod],['Contoh kode',tek],['FAQ',faq],[X.n,data],['Statistik',stat],['Semua fitur',feat],['Alur kerja',flow]];
 const nav=document.createElement('nav');nav.innerHTML=V.map((v,i)=>'<button data-v="'+i+'">'+v[0]+'</button>').join(' ');m.before(nav);
-const show=i=>{V.forEach((v,j)=>v[1].hidden=i!==j);[...nav.children].forEach((b,j)=>b.classList.toggle('off',i!==j));if(i===2)stats()};
-nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();show(0)})();
+const demo=document.createElement('section'),h=document.createElement('h3');h.textContent='Demo utama';m.before(demo);demo.append(h,m);V[1][1]=demo;
+V.forEach(v=>nav.parentNode.append(v[1]));
+nav.parentNode.append(add('div','<div class="c cta"><h3>Butuh proyek seperti ini?</h3><p>Ceritakan kebutuhan Anda.</p><a href="index.html#kontak">Hubungi saya</a></div>'));
+const show=i=>{V[i][1].scrollIntoView();};
+data.addEventListener('click',()=>stats());
+nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();stats()})();
 </script></body></html>

@@ -27,16 +27,21 @@ ol{counter-reset:n;list-style:none;padding:0}ol li{counter-increment:n;border-le
 .old{background:#ddd;color:#333;font-family:serif;border-radius:0}label{display:block;padding:8px 0}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+summary{cursor:pointer;font-weight:600}
+:root{--hi:var(--r)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}figure{margin:0}figure svg{width:100%;height:auto;display:block}
+section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap hero"><div>
 <a href="index.html#karya">← Portofolio</a>
 <h1 id="t">API Backend Rust</h1>
 <p>Layanan API yang cepat dan hemat memori dengan Rust, lengkap dengan autentikasi token dan penanganan error yang jelas.</p>
 <ul class="tags"><li>Rust</li><li>REST</li><li>JWT</li></ul>
 <small>Demo dengan data contoh. Tidak ada data yang dikirim atau disimpan.</small>
-</div></header>
+</div><figure><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect x="24" y="22" width="272" height="156" rx="8" fill="#0a0a0c" opacity=".92"/><rect x="24" y="22" width="272" height="18" rx="8" fill="#1c1c22"/><circle cx="38" cy="31" r="3" style="fill:var(--hi)"/><circle cx="49" cy="31" r="3" fill="#555"/><circle cx="60" cy="31" r="3" fill="#555"/><g font-family="monospace" font-size="10"><text x="38" y="58" fill="#6ee7a0">$ curl /api/v1/users</text><text x="38" y="76" fill="#fff" opacity=".8">{</text><text x="50" y="90" style="fill:var(--hi)">"status"<tspan fill="#fff" opacity=".8">: </tspan><tspan fill="#6ee7a0">"ok"</tspan><tspan fill="#fff" opacity=".8">,</tspan></text><text x="50" y="104" style="fill:var(--hi)">"data"<tspan fill="#fff" opacity=".8">: [ ... ],</tspan></text><text x="50" y="118" style="fill:var(--hi)">"latency"<tspan fill="#fff" opacity=".8">: </tspan><tspan fill="#f5c16c">"3ms"</tspan></text><text x="38" y="132" fill="#fff" opacity=".8">}</text></g><rect x="38" y="146" width="64" height="20" rx="10" fill="#6ee7a0" opacity=".9"/><text x="70" y="160" font-family="monospace" font-size="10" fill="#052" text-anchor="middle">200 OK</text><text x="262" y="164" font-family="Anton,Impact,sans-serif" font-size="30" style="fill:var(--hi)" opacity=".7" text-anchor="middle">Rs</text></svg></figure></div></header>
 <main class="wrap"><div id="m"></div></main>
 <footer><div class="wrap">Moh. Nofriansyah · Backend · <a href="index.html#kontak">Hubungi saya</a></div></footer>
 <script>
@@ -56,8 +61,18 @@ $('#dt').innerHTML=tb([...X.h.map((h,i)=>'<a href="#" data-s="'+i+'">'+h+' ↕</
 const stats=()=>{const n={};rows.forEach(r=>n[r[1]]=(n[r[1]]||0)+1);const mx=Math.max(1,...Object.values(n));stat.innerHTML='<h3>Statistik: '+X.h[1]+'</h3>'+C('Total data: <b>'+rows.length+'</b>'+Object.entries(n).map(([k,v])=>'<div>'+E(k)+' ('+v+')<div class="p" style="width:'+v/mx*100+'%"></div></div>').join(''))};
 data.oninput=e=>{if(e.target.id==='dq'){q=e.target.value.toLowerCase();draw()}};
 data.onclick=e=>{const t=e.target,d=t.dataset;if(d.s){e.preventDefault();dir=s==d.s?-dir:1;s=+d.s;draw()}else if(d.x){rows.splice(d.x,1);draw()}else if(t.id==='da'){const f=[...data.querySelectorAll('.di')];if(!f[0].value.trim())return f[0].focus();rows.push(f.map(x=>x.value.trim()||'-'));f.forEach(x=>x.value='');draw()}else if(t.id==='dc'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[X.h,...rows].map(r=>r.map(c=>'"'+c.replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='data-contoh.csv';a.click()}};
-const V=[['Demo utama',m],[X.n,data],['Statistik',stat],['Semua fitur',feat],['Alur kerja',flow]];
+const Y={"p": "Aplikasi butuh layanan data yang cepat dan konsisten.", "s": "API REST dengan Rust, autentikasi token, dan error yang jelas.", "m": [["Autentikasi", "Login,Token JWT,Peran"], ["Produk", "Baca,Tambah,Ubah dan hapus"], ["Keamanan", "Validasi input,Pembatasan laju,Pesan error aman"], ["Operasional", "Cek kesehatan,Logging,Dokumentasi"]], "c": "async fn sehat() -> &'static str {\n    \"ok\"\n}\nlet app = Router::new().route(\"/sehat\", get(sehat));", "q": [["Demo ini memanggil server", " Tidak, semua respons disimulasikan."], ["Kenapa Rust", " Hemat memori dan aman dari banyak bug memori."], ["Format datanya", " JSON."]]};
+const acc=(t,b)=>'<details open class="c"><summary>'+t+'</summary>'+b+'</details>';
+const over=add('section','<div class="g">'+C('<h3>Masalah</h3>'+Y.p)+C('<h3>Solusi</h3>'+Y.s)+'</div><div class="g">'+[[Y.m.length,'modul utama'],[Y.m.length*3,'fungsi dirancang'],[X.r.length,'data contoh']].map(a=>C('<h2>'+a[0]+'</h2>'+a[1])).join('')+'</div>');
+const mod=add('section','<h3>Modul dan fungsi (rancangan)</h3>'+Y.m.map(a=>acc(a[0],'<ul>'+a[1].split(',').map(x=>'<li>'+x+'</li>').join('')+'</ul>')).join(''));
+const tek=add('section','<h3>Contoh potongan kode</h3><pre>'+E(Y.c)+'</pre>');
+const faq=add('section','<h3>Pertanyaan umum</h3>'+Y.q.map(a=>acc(a[0]+'?',a[1])).join(''));
+const V=[['Ringkasan',over],['Demo utama',m],['Modul',mod],['Contoh kode',tek],['FAQ',faq],[X.n,data],['Statistik',stat],['Semua fitur',feat],['Alur kerja',flow]];
 const nav=document.createElement('nav');nav.innerHTML=V.map((v,i)=>'<button data-v="'+i+'">'+v[0]+'</button>').join(' ');m.before(nav);
-const show=i=>{V.forEach((v,j)=>v[1].hidden=i!==j);[...nav.children].forEach((b,j)=>b.classList.toggle('off',i!==j));if(i===2)stats()};
-nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();show(0)})();
+const demo=document.createElement('section'),h=document.createElement('h3');h.textContent='Demo utama';m.before(demo);demo.append(h,m);V[1][1]=demo;
+V.forEach(v=>nav.parentNode.append(v[1]));
+nav.parentNode.append(add('div','<div class="c cta"><h3>Butuh proyek seperti ini?</h3><p>Ceritakan kebutuhan Anda.</p><a href="index.html#kontak">Hubungi saya</a></div>'));
+const show=i=>{V[i][1].scrollIntoView();};
+data.addEventListener('click',()=>stats());
+nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();stats()})();
 </script></body></html>

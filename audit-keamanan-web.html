@@ -27,16 +27,21 @@ ol{counter-reset:n;list-style:none;padding:0}ol li{counter-increment:n;border-le
 .old{background:#ddd;color:#333;font-family:serif;border-radius:0}label{display:block;padding:8px 0}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+summary{cursor:pointer;font-weight:600}
+:root{--hi:var(--r)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}figure{margin:0}figure svg{width:100%;height:auto;display:block}
+section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap hero"><div>
 <a href="index.html#karya">← Portofolio</a>
 <h1 id="t">Audit Keamanan Web</h1>
 <p>Pemeriksaan keamanan website secara etis dan dengan izin pemilik: mencari celah seperti injeksi SQL, XSS, dan salah konfigurasi sesuai OWASP Top 10.</p>
 <ul class="tags"><li>OWASP</li><li>Pentest</li><li>Recon</li></ul>
 <small>Demo dengan data contoh. Tidak ada data yang dikirim atau disimpan.</small>
-</div></header>
+</div><figure><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><path d="M160 24l62 22v50c0 38-26 66-62 80-36-14-62-42-62-80V46z" fill="#0d0d10" style="stroke:var(--hi)" stroke-width="3" opacity=".95"/><path d="M160 40l46 16v40c0 28-19 50-46 61-27-11-46-33-46-61V56z" style="fill:var(--hi)" opacity=".15"/><circle cx="150" cy="92" r="20" fill="none" stroke="#fff" stroke-width="5"/><path d="M165 107l22 22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g style="fill:var(--hi)"><circle cx="82" cy="60" r="4"/><circle cx="240" cy="84" r="4"/><circle cx="252" cy="140" r="4"/><circle cx="70" cy="132" r="4"/></g><g style="stroke:var(--hi)" stroke-width="1.5" opacity=".6"><path d="M82 60l50 26M240 84l-60 10M252 140l-68-20M70 132l60-24"/></g></svg></figure></div></header>
 <main class="wrap"><div id="m"></div></main>
 <footer><div class="wrap">Moh. Nofriansyah · Security · <a href="index.html#kontak">Hubungi saya</a></div></footer>
 <script>
@@ -56,8 +61,18 @@ $('#dt').innerHTML=tb([...X.h.map((h,i)=>'<a href="#" data-s="'+i+'">'+h+' ↕</
 const stats=()=>{const n={};rows.forEach(r=>n[r[1]]=(n[r[1]]||0)+1);const mx=Math.max(1,...Object.values(n));stat.innerHTML='<h3>Statistik: '+X.h[1]+'</h3>'+C('Total data: <b>'+rows.length+'</b>'+Object.entries(n).map(([k,v])=>'<div>'+E(k)+' ('+v+')<div class="p" style="width:'+v/mx*100+'%"></div></div>').join(''))};
 data.oninput=e=>{if(e.target.id==='dq'){q=e.target.value.toLowerCase();draw()}};
 data.onclick=e=>{const t=e.target,d=t.dataset;if(d.s){e.preventDefault();dir=s==d.s?-dir:1;s=+d.s;draw()}else if(d.x){rows.splice(d.x,1);draw()}else if(t.id==='da'){const f=[...data.querySelectorAll('.di')];if(!f[0].value.trim())return f[0].focus();rows.push(f.map(x=>x.value.trim()||'-'));f.forEach(x=>x.value='');draw()}else if(t.id==='dc'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[X.h,...rows].map(r=>r.map(c=>'"'+c.replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='data-contoh.csv';a.click()}};
-const V=[['Demo utama',m],[X.n,data],['Statistik',stat],['Semua fitur',feat],['Alur kerja',flow]];
+const Y={"p": "Celah keamanan sering baru diketahui setelah disalahgunakan.", "s": "Pemeriksaan etis berizin mengacu OWASP Top 10.", "m": [["Persiapan", "Izin tertulis,Ruang lingkup,Jadwal"], ["Pemeriksaan", "Input,Autentikasi,Konfigurasi"], ["Analisis", "Tingkat risiko,Dampak,Bukti"], ["Tindak lanjut", "Rekomendasi,Uji ulang,Penutupan"]], "c": "// Cegah injeksi SQL\n$q = $db->prepare('SELECT * FROM user WHERE email = ?');\n$q->execute([$email]);\n// Cegah XSS\necho htmlspecialchars($nama, ENT_QUOTES, 'UTF-8');", "q": [["Perlu izin", " Wajib, tanpa izin pemilik tidak diuji."], ["Apakah demo memindai situs", " Tidak sama sekali."], ["Hasilnya apa", " Laporan temuan dan saran perbaikan."]]};
+const acc=(t,b)=>'<details open class="c"><summary>'+t+'</summary>'+b+'</details>';
+const over=add('section','<div class="g">'+C('<h3>Masalah</h3>'+Y.p)+C('<h3>Solusi</h3>'+Y.s)+'</div><div class="g">'+[[Y.m.length,'modul utama'],[Y.m.length*3,'fungsi dirancang'],[X.r.length,'data contoh']].map(a=>C('<h2>'+a[0]+'</h2>'+a[1])).join('')+'</div>');
+const mod=add('section','<h3>Modul dan fungsi (rancangan)</h3>'+Y.m.map(a=>acc(a[0],'<ul>'+a[1].split(',').map(x=>'<li>'+x+'</li>').join('')+'</ul>')).join(''));
+const tek=add('section','<h3>Contoh potongan kode</h3><pre>'+E(Y.c)+'</pre>');
+const faq=add('section','<h3>Pertanyaan umum</h3>'+Y.q.map(a=>acc(a[0]+'?',a[1])).join(''));
+const V=[['Ringkasan',over],['Demo utama',m],['Modul',mod],['Contoh kode',tek],['FAQ',faq],[X.n,data],['Statistik',stat],['Semua fitur',feat],['Alur kerja',flow]];
 const nav=document.createElement('nav');nav.innerHTML=V.map((v,i)=>'<button data-v="'+i+'">'+v[0]+'</button>').join(' ');m.before(nav);
-const show=i=>{V.forEach((v,j)=>v[1].hidden=i!==j);[...nav.children].forEach((b,j)=>b.classList.toggle('off',i!==j));if(i===2)stats()};
-nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();show(0)})();
+const demo=document.createElement('section'),h=document.createElement('h3');h.textContent='Demo utama';m.before(demo);demo.append(h,m);V[1][1]=demo;
+V.forEach(v=>nav.parentNode.append(v[1]));
+nav.parentNode.append(add('div','<div class="c cta"><h3>Butuh proyek seperti ini?</h3><p>Ceritakan kebutuhan Anda.</p><a href="index.html#kontak">Hubungi saya</a></div>'));
+const show=i=>{V[i][1].scrollIntoView();};
+data.addEventListener('click',()=>stats());
+nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();stats()})();
 </script></body></html>
