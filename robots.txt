@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nfri009.github.io/portofolio/sitemap.xml
