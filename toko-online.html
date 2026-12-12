@@ -33,6 +33,14 @@ summary{cursor:pointer;font-weight:600}
 section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 nav button{background:var(--card);border-color:var(--line)}nav button:hover{border-color:var(--r)}
+
+:root[data-m=light]{--bg:#fafafa;--card:#fff;--line:#e1e1e6;--mut:#55555f;color-scheme:light}
+[data-m=light] body,[data-m=light] header p{color:#17171b}[data-m=light] header a,[data-m=light] footer a{color:#17171b}
+[data-m=light] input{background:#fff}[data-m=light] pre{background:#f1f1f4}[data-m=light] tr:hover td{background:#0000000a}
+#tm{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;padding:8px}
+#tm button{width:30px;height:30px;padding:0;margin:0;border-radius:50%}#tm .w[aria-pressed=true]{outline:2px solid var(--mut);outline-offset:2px}#tm .w{display:none}#tm.o .w{display:block}
+.wrap{padding-right:52px}
+[data-m=light] nav button{color:#17171b;background:color-mix(in srgb,var(--r) 12%,#fff);border-color:var(--r)}[data-m=light] nav button:hover,[data-m=light] nav button:focus-visible{background:var(--r);color:#fff}[data-m=light] :focus-visible{outline-color:#17171b}
 </style>
 </head>
 <body>
@@ -86,4 +94,12 @@ const form=()=>{box.innerHTML='<h3>Login demo</h3><div class="c"><p><small>Akun 
 $('#lg-f').onsubmit=e=>{e.preventDefault();const u=$('#lg-u').value.trim().toLowerCase();if((u==='admin'||u===P.u)&&$('#lg-p').value==='demo123')panel(u);else $('#lg-e').textContent='Nama pengguna atau kata sandi salah.'}};
 const panel=u=>{const menu=u==='admin'?P.a:P.b;box.innerHTML='<h3>Halo, '+u+'</h3><div class="g">'+menu.map(x=>C('<b>'+x[0]+'</b><p>'+x[1]+'</p>')).join('')+'</div><button type="button" id="lg-x">Keluar</button>';$('#lg-x').onclick=form};form()})();
 </script>
+<script>
+(()=>{const R=document.documentElement,K='tema-demo',C={Merah:'#e3202f',Biru:'#2563eb',Hijau:'#0f8a66',Ungu:'#7c3aed',Oranye:'#c2540a'};
+let t={m:'dark',c:''};try{Object.assign(t,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const d=document.createElement('div');d.id='tm';d.innerHTML='<button type="button" id="tm-m"></button><button type="button" id="tm-c" aria-label="Ganti warna" aria-expanded="false">🎨</button>'+Object.entries(C).map(([n,v])=>'<button type="button" class="w" data-c="'+v+'" aria-label="Warna '+n+'" style="background:'+v+'"></button>').join('');document.body.append(d);
+const set=()=>{R.dataset.m=t.m;if(t.c)R.style.setProperty('--r',t.c);const b=d.querySelector('#tm-m');b.textContent=t.m==='light'?'🌙':'☀️';b.setAttribute('aria-label',t.m==='light'?'Mode gelap':'Mode terang');d.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===t.c));try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}};
+d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tm-m')t.m=t.m==='light'?'dark':'light';else if(b.id==='tm-c'){b.setAttribute('aria-expanded',d.classList.toggle('o'));return}else t.c=b.dataset.c;set()};set()})();
+</script>
+
 </body></html>

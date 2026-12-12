@@ -440,7 +440,7 @@ const card=w=>'<article class="pc" tabindex="0" role="button" aria-expanded="fal
 function setT(p,sm){T.style.transition=sm?'transform .75s cubic-bezier(.2,.8,.2,1)':'none';T.style.transform='translate3d('+(-p)+'px,0,0)'}
 function closeP(){if(!openEl)return;openEl.classList.remove('open');openEl.setAttribute('aria-expanded','false');openEl=null;rail.classList.remove('has')}
 function openP(c){closeP();c.classList.add('open');c.setAttribute('aria-expanded','true');openEl=c;rail.classList.add('has');const ow=Math.min(innerWidth*.86,620);pos=Math.max(0,c.offsetLeft-(rail.clientWidth-ow)/2);setT(pos,true)}
-function build(){const l=works.filter(w=>cur==='Semua'||w[1]===cur);let L=[];while(L.length<6)L=L.concat(l);T.innerHTML=[...L,...L].map(w=>card(w).replace('<div class="in">','<div class="in"><a class="btn go" href="'+w[0].toLowerCase().replace(/[^a-z]+/g,'-')+'.html">Kunjungi</a>')).join('');half=0;pos=0;setT(0,false)}
+function build(){const l=works.filter(w=>cur==='Semua'||w[1]===cur);let L=[];while(L.length<6)L=L.concat(l);T.innerHTML=[...L,...L].map(w=>!['shop','corp','sis','dash','rev'].includes(w[4])?card(w):card(w).replace('<div class="in">','<div class="in"><a class="btn go" href="'+w[0].toLowerCase().replace(/[^a-z]+/g,'-')+'.html">Kunjungi</a>')).join('');half=0;pos=0;setT(0,false)}
 T.addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c)return;if(e.target.closest('.x')){closeP();return}if(c!==openEl)openP(c)});
 T.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pc')){e.preventDefault();e.target===openEl?closeP():openP(e.target)}if(e.key==='Escape')closeP()});
 rail.addEventListener('mouseenter',()=>hov=true);rail.addEventListener('mouseleave',()=>hov=false);
