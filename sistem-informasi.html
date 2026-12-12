@@ -32,6 +32,7 @@ summary{cursor:pointer;font-weight:600}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}figure{margin:0}figure svg{width:100%;height:auto;display:block}
 section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
+nav button{background:var(--card);border-color:var(--line)}nav button:hover{border-color:var(--r)}
 </style>
 </head>
 <body>
@@ -75,4 +76,24 @@ nav.parentNode.append(add('div','<div class="c cta"><h3>Butuh proyek seperti ini
 const show=i=>{V[i][1].scrollIntoView();};
 data.addEventListener('click',()=>stats());
 nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();stats()})();
-</script></body></html>
+</script>
+<script>
+(()=>{const P={"u": "petugas", "a": [["Kelola pengguna", "Admin, petugas, verifikator"], ["Log aktivitas", "L-002 diverifikasi 09.15"], ["Cadangan data", "Terakhir: hari ini (contoh)"]], "b": [["Antrean saya", "2 pengajuan diproses"], ["Input data", "Warga dan surat"], ["Jadwal piket", "Senin dan Kamis"]]},nav=$('nav'),box=document.createElement('section');box.id='login';nav.after(box);
+const link=(t,id)=>nav.insertAdjacentHTML('afterbegin','<button type="button" onclick="document.getElementById(\''+id+'\').scrollIntoView()">'+t+'</button>');link('Login demo','login');
+const form=()=>{box.innerHTML='<h3>Login demo</h3><div class="c"><p><small>Akun contoh: <b>admin / demo123</b> atau <b>'+P.u+' / demo123</b>. Simulasi tampilan saja, bukan sistem keamanan asli. Jangan isi kata sandi asli.</small></p><form id="lg-f"><input id="lg-u" placeholder="Nama pengguna" autocomplete="off"> <input id="lg-p" type="password" placeholder="Kata sandi" autocomplete="off"> <button>Masuk</button> <span id="lg-e" role="alert"></span></form></div>';
+$('#lg-f').onsubmit=e=>{e.preventDefault();const u=$('#lg-u').value.trim().toLowerCase();if((u==='admin'||u===P.u)&&$('#lg-p').value==='demo123')panel(u);else $('#lg-e').textContent='Nama pengguna atau kata sandi salah.'}};
+const panel=u=>{const menu=u==='admin'?P.a:P.b;box.innerHTML='<h3>Halo, '+u+'</h3><div class="g">'+menu.map(x=>C('<b>'+x[0]+'</b><p>'+x[1]+'</p>')).join('')+'</div><button type="button" id="lg-x">Keluar</button>';$('#lg-x').onclick=form};form()})();
+</script>
+<script>
+(()=>{const nav=$('nav'),cta=$('.cta'),sec=(id,t,h)=>{const s=document.createElement('section');s.id=id;s.innerHTML='<h3>'+t+'</h3>'+h;cta.parentNode.before(s);nav.insertAdjacentHTML('beforeend','<button type="button" onclick="document.getElementById(\''+id+'\').scrollIntoView()">'+t+'</button>');return s};
+sec('warga','Data warga','<input id="w-q" placeholder="Cari nama atau dusun"><div id="w-t"></div>');
+const W=[['Warga A','Dusun 1','Petani'],['Warga B','Dusun 2','Nelayan'],['Warga C','Dusun 1','Guru'],['Warga D','Dusun 3','Pedagang'],['Warga E','Dusun 2','Pelajar'],['Warga F','Dusun 3','Wiraswasta']];
+const dw=()=>{const q=$('#w-q').value.toLowerCase();$('#w-t').innerHTML=tb(['Nama','Dusun','Pekerjaan'],W.filter(r=>r.join(' ').toLowerCase().includes(q)))};$('#w-q').oninput=dw;dw();
+const S=[['Surat domisili','Warga A',0],['Surat usaha','Warga D',1],['Surat pengantar','Warga E',0],['Keterangan tidak mampu','Warga B',2]],T=['Diajukan','Diverifikasi','Selesai'],surat=sec('surat','Pengajuan surat','<div id="s-t"></div>');
+const ds=()=>{$('#s-t').innerHTML=tb(['Jenis','Pemohon','Status',''],S.map((r,i)=>[r[0],r[1],T[r[2]],r[2]<2?'<button data-n="'+i+'">Lanjutkan</button>':'✅']))};surat.onclick=e=>{const i=e.target.dataset.n;if(i){S[i][2]++;ds()}};ds();
+sec('inventaris','Inventaris',tb(['Barang','Jumlah','Kondisi'],[['Komputer',4,'Baik'],['Printer',2,'Perlu servis'],['Lemari arsip',5,'Baik'],['Proyektor',1,'Baik']]));
+sec('agenda','Agenda',tb(['Hari','Kegiatan','Tempat'],[['Senin','Rapat staf','Aula'],['Rabu','Pelayanan keliling','Dusun 2'],['Jumat','Rekap mingguan','Kantor']]));
+const info=sec('info','Pengumuman','<input id="i-i" placeholder="Tulis pengumuman"> <button id="i-b">Terbitkan</button><ul id="i-l"><li>Pelayanan buka pukul 08.00–15.00.</li><li>Bawa fotokopi dokumen saat mengajukan surat.</li></ul>');
+$('#i-b').onclick=()=>{const v=$('#i-i').value.trim();if(v){$('#i-l').insertAdjacentHTML('afterbegin','<li>'+E(v)+'</li>');$('#i-i').value=''}}})();
+</script>
+</body></html>

@@ -32,6 +32,7 @@ summary{cursor:pointer;font-weight:600}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}figure{margin:0}figure svg{width:100%;height:auto;display:block}
 section{scroll-margin-top:70px;padding:14px 0;border-bottom:1px solid var(--line)}.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:var(--r);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
+nav button{background:var(--card);border-color:var(--line)}nav button:hover{border-color:var(--r)}
 </style>
 </head>
 <body>
@@ -75,4 +76,12 @@ nav.parentNode.append(add('div','<div class="c cta"><h3>Butuh proyek seperti ini
 const show=i=>{V[i][1].scrollIntoView();};
 data.addEventListener('click',()=>stats());
 nav.onclick=e=>{if(e.target.dataset.v)show(+e.target.dataset.v)};draw();stats()})();
-</script></body></html>
+</script>
+<script>
+(()=>{const P={"u": "editor", "a": [["Kelola halaman", "Beranda, Layanan, Kontak"], ["Pesan masuk", "4 pesan contoh"], ["Pengguna", "2 akun"]], "b": [["Tulis berita", "1 draf"], ["Galeri", "8 foto contoh"]]},nav=$('nav'),box=document.createElement('section');box.id='login';nav.after(box);
+const link=(t,id)=>nav.insertAdjacentHTML('afterbegin','<button type="button" onclick="document.getElementById(\''+id+'\').scrollIntoView()">'+t+'</button>');link('Login demo','login');
+const form=()=>{box.innerHTML='<h3>Login demo</h3><div class="c"><p><small>Akun contoh: <b>admin / demo123</b> atau <b>'+P.u+' / demo123</b>. Simulasi tampilan saja, bukan sistem keamanan asli. Jangan isi kata sandi asli.</small></p><form id="lg-f"><input id="lg-u" placeholder="Nama pengguna" autocomplete="off"> <input id="lg-p" type="password" placeholder="Kata sandi" autocomplete="off"> <button>Masuk</button> <span id="lg-e" role="alert"></span></form></div>';
+$('#lg-f').onsubmit=e=>{e.preventDefault();const u=$('#lg-u').value.trim().toLowerCase();if((u==='admin'||u===P.u)&&$('#lg-p').value==='demo123')panel(u);else $('#lg-e').textContent='Nama pengguna atau kata sandi salah.'}};
+const panel=u=>{const menu=u==='admin'?P.a:P.b;box.innerHTML='<h3>Halo, '+u+'</h3><div class="g">'+menu.map(x=>C('<b>'+x[0]+'</b><p>'+x[1]+'</p>')).join('')+'</div><button type="button" id="lg-x">Keluar</button>';$('#lg-x').onclick=form};form()})();
+</script>
+</body></html>
