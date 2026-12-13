@@ -51,6 +51,15 @@ body>header{position:relative;overflow:hidden}body>header>.wrap{position:relativ
 #h3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:.85}
 #h3d.pg{position:fixed;z-index:-1;opacity:.7}
 </style>
+<style id="cmp-css">
+#st{position:relative;max-width:100%;margin:16px auto 0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:pan-y;cursor:ew-resize;user-select:none}
+#st iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0;background:#fff}#bw{position:absolute;inset:0;overflow:hidden}
+#hd{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;z-index:4;outline-offset:-4px}
+#hd::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:4px;background:#fff;box-shadow:0 0 0 1px #0006,0 0 12px #0008}
+#hd b{position:absolute;left:2px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 10px #0006}
+.tg{position:absolute;top:10px;z-index:3;padding:4px 12px;border-radius:99px;font:700 12px/1.4 Inter,system-ui,sans-serif;color:#fff;pointer-events:none}.tg.l{left:10px;background:#b3261e}.tg.r{right:10px;background:#0f8a66}
+#cap{margin:12px 0 18px;color:var(--mut);text-align:center}.how{list-style:decimal;padding-left:24px;margin:0 0 12px}.how li{margin:4px 0;padding:0 0 0 4px;border:0}.how li::before{content:none}
+</style>
 </head>
 <body>
 <header><div class="wrap hero"><div>
@@ -65,7 +74,60 @@ body>header{position:relative;overflow:hidden}body>header>.wrap{position:relativ
 <script>
 const $=q=>document.querySelector(q),E=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),rp=n=>'Rp'+n.toLocaleString('id-ID'),C=h=>'<div class="c">'+h+'</div>';
 const tb=(h,r)=>'<div class="x c"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
-const P=['Website Enhancement & Revamp',m=>{let n=false;const draw=()=>{m.innerHTML='<button id="b">Lihat '+(n?'sebelum':'sesudah')+'</button><div class="c'+(n?'':' old')+'"><h2>'+(n?'Toko Kami, kini lebih cepat':'SELAMAT DATANG DI WEBSITE KAMI!!!')+'</h2><p>'+(n?'Navigasi jelas, teks terbaca, tombol mudah ditekan.':'klik disini untuk info.......')+'</p></div>';$('#b').onclick=()=>{n=!n;draw()}};draw()}];
+const P=['Website Enhancement & Revamp',m=>{
+const BF=`<!doctype html><html lang="id"><head><meta charset="utf-8"><style>
+body{margin:0;width:980px;background:#c9dff3;font:12px Verdana,Arial,sans-serif;color:#333}a{color:#00e}
+.hd{background:linear-gradient(#08357e,#1d6bd0);height:100px;border-bottom:5px solid #f0a800;padding:12px 20px;box-sizing:border-box;color:#fff}
+.hd b{font:bold 28px 'Times New Roman',serif;color:#ffe600;text-shadow:2px 2px 0 #000}.hd i{display:inline-block;width:70px;height:70px;background:#f0a800;border:2px solid #fff;vertical-align:middle;margin-right:14px}
+.hd span{font-size:11px;display:block;color:#9bbbe6;margin-left:86px}
+table{border-collapse:collapse;width:980px}td{vertical-align:top;border:1px solid #7a9cc8;background:#fff;padding:6px}
+.mn{background:#e3eefb}.mn a{display:block;padding:3px 4px;border-bottom:1px dotted #999;font-size:11px}
+h1{color:#d00;font:bold 20px 'Times New Roman',serif;text-transform:uppercase;text-align:center;margin:6px 0}
+.mq{background:#ff0;border:1px solid #c00;color:#c00;font-weight:bold;padding:2px;text-align:center}
+.n{padding-left:16px}.n li{font-size:11px;margin-bottom:4px;color:#666}
+.ct{font:bold 16px 'Courier New';background:#000;color:#0f0;text-align:center;padding:3px;letter-spacing:3px}
+.ft{background:#08357e;color:#7fa3da;font-size:10px;text-align:center;padding:6px}
+</style></head><body>
+<div class="hd"><i></i><b>PEMERINTAH KABUPATEN CONTOH</b><span>Website Resmi - Best view 1024x768 Internet Explorer</span></div>
+<table><tr><td class="mn" width="170"><b>MENU UTAMA</b><a href="#">Beranda</a><a href="#">Profil Daerah</a><a href="#">Visi dan Misi</a><a href="#">Struktur Organisasi</a><a href="#">Dinas dan Instansi</a><a href="#">Download Formulir</a><a href="#">Peraturan Daerah</a><a href="#">Galeri Foto</a><a href="#">Buku Tamu</a><a href="#">Hubungi Kami</a></td>
+<td width="560"><div class="mq">** SELAMAT DATANG DI WEBSITE RESMI PEMERINTAH KABUPATEN CONTOH **</div><h1>Selamat Datang!!!</h1>
+<p>Website ini berisi informasi pemerintahan. Untuk layanan perizinan, KTP, dan pajak silakan klik link di bawah atau menu sebelah kiri kemudian cari yang dibutuhkan.</p><p><a href="#">Klik disini</a> | <a href="#">Klik disini</a> | <a href="#">Klik disini</a></p>
+<b>BERITA TERBARU</b><ul class="n"><li>Rapat koordinasi pembangunan daerah tahun anggaran berjalan <a href="#">selengkapnya</a></li><li>Pengumuman penerimaan pegawai honorer <a href="#">selengkapnya</a></li><li>Jadwal pembayaran pajak bumi dan bangunan <a href="#">selengkapnya</a></li><li>Kegiatan gotong royong tingkat kecamatan <a href="#">selengkapnya</a></li></ul></td>
+<td width="250" class="mn"><b>PENGUNJUNG</b><div class="ct">001234</div><br><b>LINK TERKAIT</b><a href="#">Kementerian</a><a href="#">Provinsi</a><a href="#">LPSE</a><a href="#">Situs lain</a><br><b>KALENDER</b><p>Desember 2009</p></td></tr></table>
+<div class="ft">Hak Cipta 2009 Pemkab Contoh. Dilarang menyalin tanpa izin.</div></body></html>`,AF=`<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;color:#1b2430;background:#f4f7fb}
+header{background:#fff;position:sticky;top:0;box-shadow:0 2px 10px #0001;z-index:5}
+.bar{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto;padding:12px 20px}
+.lg{width:42px;height:42px;border-radius:50%;background:#0b4f9c;border:3px solid #f5a800;flex:none}
+.bar b{font-size:17px;line-height:1.2}.bar small{display:block;font-weight:400;color:#5b6675;font-size:12px}
+nav{margin-left:auto}nav ul{display:flex;gap:20px;margin:0;padding:0;list-style:none}nav a{color:#1b2430;text-decoration:none;font-weight:600;font-size:15px}
+#mn,.mb{display:none}
+.hero{background:linear-gradient(135deg,#0b4f9c,#1e7ad6);color:#fff;padding:44px 20px}.in{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:0 0 10px}.hero p{margin:0 0 18px;opacity:.9;max-width:560px}
+.sr{display:flex;gap:8px;max-width:520px}.sr input{flex:1;min-width:0;padding:12px 14px;border:0;border-radius:8px;font:inherit}.sr button{padding:12px 18px;border:0;border-radius:8px;background:#f5a800;color:#1b2430;font:700 16px system-ui}
+main{max-width:1100px;margin:auto;padding:0 20px}h2{font-size:22px;margin:28px 0 14px}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.sv a{background:#fff;border-radius:12px;padding:16px 10px;text-align:center;text-decoration:none;color:#0b4f9c;font-weight:700;box-shadow:0 2px 8px #0001}.sv span{display:block;font-size:28px}
+.nw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.nw article{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}.nw i{display:block;height:90px;background:linear-gradient(135deg,#9cc4f0,#0b4f9c)}.nw div{padding:14px}.nw h3{margin:0 0 4px;font-size:16px}.nw p{margin:0;color:#5b6675;font-size:14px}
+footer{margin-top:30px;background:#0a2c57;color:#bcd0ea;padding:20px;text-align:center;font-size:14px}
+@media(max-width:720px){.mb{display:block;margin-left:auto;font-size:28px;line-height:1}nav{position:absolute;left:0;right:0;top:100%;background:#fff;display:none;box-shadow:0 8px 12px #0002}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav li{padding:10px 0;border-bottom:1px solid #e6ebf2}#mn:checked~.bar nav{display:block}.hero{padding:30px 20px}.sr{flex-direction:column}}
+</style></head><body>
+<header><input id="mn" type="checkbox"><div class="bar"><div class="lg"></div><b>Pemerintah Kabupaten Contoh<small>Layanan publik online</small></b><label class="mb" for="mn">☰</label><nav><ul><li><a href="#">Beranda</a></li><li><a href="#">Layanan</a></li><li><a href="#">Berita</a></li><li><a href="#">Kontak</a></li></ul></nav></div></header>
+<section class="hero"><div class="in"><h1>Layanan publik, lebih mudah dan cepat</h1><p>Urus KTP, perizinan, dan pajak daerah dari rumah. Cari layanan yang Anda butuhkan.</p><div class="sr"><input placeholder="Cari layanan, mis. perizinan usaha"><button>Cari</button></div></div></section>
+<main><h2>Layanan utama</h2><div class="sv"><a href="#"><span>🪪</span>KTP &amp; KK</a><a href="#"><span>📑</span>Perizinan</a><a href="#"><span>💰</span>Pajak Daerah</a><a href="#"><span>📣</span>Pengaduan</a><a href="#"><span>🏥</span>Kesehatan</a><a href="#"><span>🛒</span>Info Pasar</a></div>
+<h2>Berita terbaru</h2><div class="nw"><article><i></i><div><h3>Rapat koordinasi pembangunan daerah</h3><p>Pembahasan program tahun anggaran berjalan.</p></div></article><article><i></i><div><h3>Jadwal pembayaran pajak bumi dan bangunan</h3><p>Bayar lebih mudah, tanpa antre.</p></div></article><article><i></i><div><h3>Gotong royong tingkat kecamatan</h3><p>Warga bersama merawat lingkungan.</p></div></article></div></main>
+<footer>© Pemerintah Kabupaten Contoh · Layanan publik online</footer></body></html>`;
+const D={Komputer:[0,600],Tablet:[600,680],HP:[340,700]},T={Komputer:'Di layar komputer, website lama masih terbaca tetapi terlihat padat, kuno, dan sulit dicari isinya.',Tablet:'Di tablet, website lama dikecilkan paksa agar muat. Website baru menata ulang isinya mengikuti lebar layar.',HP:'Di HP, website lama dikecilkan sampai tulisannya tidak terbaca. Website baru menata ulang isi dan menunya (☰) agar nyaman dibaca.'};
+let dev='Komputer',pct=50,drag=false;
+m.innerHTML='<div class="c"><h3 style="margin-top:0">Demo utama: website pemerintah daerah, sebelum dan sesudah</h3><p>Contoh ini membandingkan website pemerintah yang <b>tidak responsif</b> (kiri) dengan hasil revamp yang <b>responsif</b> (kanan). Responsif artinya tampilan otomatis menyesuaikan ukuran layar.</p><ol class="how"><li>Geser garis putih di tengah ke kiri atau kanan.</li><li>Sisi kiri adalah <b>SEBELUM</b>, sisi kanan adalah <b>SESUDAH</b>.</li><li>Tekan <b>Komputer</b>, <b>Tablet</b>, atau <b>HP</b> untuk melihat bedanya di tiap ukuran layar.</li></ol><div id="dv"></div><div id="st" aria-label="Perbandingan sebelum dan sesudah"><iframe id="fa" title="Website sesudah revamp" tabindex="-1"></iframe><div id="bw"><iframe id="fb" title="Website sebelum revamp" tabindex="-1"></iframe></div><span class="tg l">SEBELUM</span><span class="tg r">SESUDAH</span><div id="hd" role="slider" tabindex="0" aria-label="Geser untuk membandingkan sebelum dan sesudah" aria-valuemin="0" aria-valuemax="100"><b>↔</b></div></div><p id="cap"></p></div>'
++tb(['Bagian','Sebelum','Sesudah'],[['Layar HP','Dipaksa mengecil, tulisan tak terbaca','Menyesuaikan lebar layar'],['Tulisan','Kecil dan kontras rendah','Ukuran nyaman dan jelas'],['Menu','Daftar panjang di samping','Menu ringkas ☰ di HP'],['Layanan','Tersembunyi di antara teks','Tombol layanan utama di depan'],['Berita','Daftar teks yang rapat','Kartu yang mudah dipindai']]);
+const st=$('#st'),fa=$('#fa'),fb=$('#fb'),bw=$('#bw'),hd=$('#hd');fa.srcdoc=AF;fb.srcdoc=BF;
+const setP=p=>{pct=Math.max(0,Math.min(100,p));hd.style.left=pct+'%';bw.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';hd.setAttribute('aria-valuenow',Math.round(pct))};
+const fit=()=>{const[w,h]=D[dev];st.style.width=w?w+'px':'100%';st.style.height=h+'px';const W=st.clientWidth,k=Math.min(1,W/980);fa.style.cssText='width:'+W+'px;height:'+h+'px';fb.style.cssText='width:980px;height:'+h/k+'px;transform:scale('+k+')';$('#cap').textContent=T[dev];$('#dv').innerHTML=Object.keys(D).map(d=>'<button type="button" data-d="'+d+'"'+(d==dev?'':' class="off"')+'>'+d+'</button>').join(' ');setP(pct)};
+$('#dv').onclick=e=>{const d=e.target.dataset.d;if(d){dev=d;fit()}};
+const mv=e=>{const r=st.getBoundingClientRect();setP((e.clientX-r.left)/r.width*100)};
+st.onpointerdown=e=>{drag=true;st.setPointerCapture(e.pointerId);mv(e)};st.onpointermove=e=>{if(drag)mv(e)};st.onpointerup=st.onpointercancel=()=>drag=false;
+hd.onkeydown=e=>{if(e.key==='ArrowLeft')setP(pct-5);else if(e.key==='ArrowRight')setP(pct+5);else return;e.preventDefault()};
+new ResizeObserver(fit).observe(m);fit()}];
 const m=$('#m');$('#t').textContent=P[0];P[1](m);
 
 (()=>{const X={"n": "Rencana perbaikan", "h": ["Perbaikan", "Bidang", "Prioritas"], "r": [["Navigasi baru", "UI/UX", "Tinggi"], ["Kompres gambar", "Performa", "Tinggi"], ["Rapikan kode", "Refactor", "Sedang"], ["Kontras teks", "UI/UX", "Sedang"], ["Cache halaman", "Performa", "Rendah"]], "f": ["Audit awal", "Wireframe baru", "Uji pengguna", "Migrasi konten", "Pengukuran kecepatan"], "a": ["Audit", "Desain ulang", "Implementasi", "Uji", "Rilis"]},m=$('#m'),rows=X.r.map(r=>[...r]);let q='',s=-1,dir=1;
